@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and distinguish companies in the fictional FileSure assessment registry.">
+  <meta name="theme-color" content="#153d38">
+  <title>EntityLens — Company search</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/web/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#search" aria-label="EntityLens home" id="home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Entity<span class="brand-accent">Lens</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#search" aria-current="page">Search</a>
+        <a href="#insights">Registry insights</a>
+        <a href="#help">Help</a>
+      </nav>
+      <span class="mobile-demo-label">Fictional data</span>
+      <span class="demo-label"><span id="hero-total">600</span> fictional companies <span class="sep">·</span> <span id="hero-states">10</span> states &amp; territories</span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section id="search-view" aria-label="Company search">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Find the <em>right</em> company.</h1>
+          <p class="hero-summary" id="query-help">Search by current name, former name or CIN (company number). A partial name or typo is fine.</p>
+        </div>
+        <form id="search-form" role="search">
+          <label class="sr-only" for="query">Company name, former name or company number</label>
+          <div class="search-box">
+            <svg class="glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.5 5.5"/></svg>
+            <input id="query" type="search" enterkeyhint="search" autocapitalize="off" placeholder="Company name or CIN" autocomplete="off" spellcheck="false" aria-describedby="query-help">
+            <button type="button" id="clear-query" class="clear-query" aria-label="Clear search" hidden>×</button>
+            <button class="primary search-submit" type="submit">Search</button>
+          </div>
+        </form>
+        <div class="examples">
+          <span>Try</span>
+          <button type="button" class="example" data-query="Manthan Logistics Private Limited">Similar names</button>
+          <button type="button" class="example" data-query="manthna logistics">Misspelling</button>
+          <button type="button" class="example" data-query="Udayan Healthcare Limited">Former name</button>
+        </div>
+        <aside class="illustration" aria-label="Guided search example">
+          <svg class="city" viewBox="0 0 400 200" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="facade" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8ead9"/></linearGradient>
+              <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2f8e9"/><stop offset="1" stop-color="#55b6a0"/></linearGradient>
+              <pattern id="windows" width="15" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="8" height="7" rx="1.3" fill="#188373" opacity=".67"/></pattern>
+              <g id="tower" stroke="#459e8c" stroke-width="1.3" stroke-linejoin="round">
+                <path fill="#fff" d="M0 0 39 16 104 -8 65 -24Z"/>
+                <path d="M0 0 39 16 39 145 0 129Z" fill="#86cdbb"/>
+                <path d="M39 16 104 -8 104 121 39 145Z" fill="url(#facade)"/>
+                <rect x="44" y="42" width="55" height="110" fill="url(#windows)" stroke="none" transform="skewY(-20.3)"/>
+                <path stroke="#51a994" stroke-width="4" d="M9 14v108m10 -104v108m10 -104v108"/>
+              </g>
+            </defs>
+            <g stroke="#8cc9b8" stroke-width="1" opacity=".65">
+              <path stroke-dasharray="4 5" d="M2 119 82 90 173 129 302 81 393 119M5 147 129 192 264 144 340 173 394 154M22 65 72 45 149 76M278 44 335 22 386 43"/>
+              <path d="M30 142 190 83 369 146 211 199Z" fill="#b6e8d8" fill-opacity=".48"/>
+              <ellipse cx="200" cy="133" rx="181" ry="50" stroke-dasharray="3 5"/>
+            </g>
+            <g class="rise side"><use href="#tower" transform="translate(62 102) scale(.79 .48)"/><use href="#tower" transform="translate(249 76) scale(.83 .66)"/></g>
+            <g class="rise centre"><use href="#tower" transform="translate(132 39) scale(1.06 1)"/></g>
+            <g class="lens">
+              <path d="m274 131 39 39" stroke="#093f3b" stroke-width="19" stroke-linecap="round"/>
+              <path d="m282 135 31 31" stroke="#2b766c" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="241" cy="99" r="51" fill="#effff9" fill-opacity=".87" stroke="#093f3b" stroke-width="8"/>
+              <circle cx="241" cy="99" r="44" stroke="#57bca4" stroke-width="2"/>
+              <path stroke="#08775d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="m222 101 13 13 25 -29" class="tick"/>
+            </g>
+            <g stroke="#319982" stroke-width="2.3" stroke-linecap="round"><path d="M60 42v12m-6 -6h12m274 38v14m-7 -7h14M234 16v8m-4 -4h8"/></g>
+          </svg>
+          <button class="mini-demo" data-query="Manthan Logistics Private Limited" type="button" aria-label="Try the five-company example"><small>Example</small><span>5 matches</span><b></b><span>2 in Telangana</span><b></b><span>1 in 1997</span></button>
+        </aside>
+      </div>
+      <div id="workspace" class="workspace">
+        <aside id="filters" class="sidebar" aria-label="Search filters">
+          <div class="side-heading"><h2>Filters</h2><a href="#help" class="filter-help">Glossary</a></div>
+          <div class="filter-field"><label for="state">Registered state</label><select id="state"><option value="">All states</option></select></div>
+          <div class="filter-field"><label for="status">Registration status</label><select id="status"><option value="">All statuses</option></select></div>
+          <div class="filter-field"><label for="year">Incorporation year</label><select id="year"><option value="">Any year</option></select></div>
+          <div class="filter-field"><label for="category">Category inferred from company name</label><select id="category"><option value="">All categories</option></select></div>
+        </aside>
+        <section class="result-area" aria-label="Search results">
+          <div class="browse-strip">
+            <span id="letter-label">Starts with</span>
+            <div id="alphabet" role="toolbar" aria-labelledby="letter-label" aria-describedby="letter-tip"></div>
+          </div>
+          <p id="letter-tip" class="sr-only">Filters the current registered name, even for former-name results. Use the left and right arrow keys.</p>
+          <div class="results-heading">
+            <div><h2 id="result-title">Browse companies</h2><p id="result-count" role="status" aria-live="polite">Loading registry…</p></div>
+            <div class="sr-only"><span class="data-dot"></span><span id="result-mode">All records</span></div>
+            <div class="tools" role="group" aria-label="Result controls">
+              <button id="filter-toggle" type="button" aria-controls="filters" aria-expanded="false">Filters <span id="active-count"></span></button>
+              <label class="sort-label" for="sort">Sort by</label>
+              <select id="sort" aria-label="Sort by">
+                <option value="best">Best match</option><option value="az" selected>Name A–Z</option><option value="za">Name Z–A</option>
+                <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+                <option value="high">Capital ↓ Highest</option><option value="low">Capital ↑ Lowest</option>
+              </select>
+              <select id="layout" aria-label="Result layout">
+                <option value="cards">Cards</option><option value="table">Table</option><option value="groups">Name groups</option>
+              </select>
+              <button id="reset-all" type="button" class="text-button">Reset all</button>
+            </div>
+          </div>
+          <div class="trail">
+            <div id="journey" class="journey" aria-label="Search progress" role="group" hidden></div>
+            <button id="reset-filters" class="text-button" type="button" hidden>Clear filters</button>
+          </div>
+        <div id="guidance" class="guidance" hidden></div>
+          <details id="identity-map" class="identity-map" hidden>
+            <summary>Identity map <span id="map-count"></span></summary>
+            <div id="map-content"></div>
+          </details>
+          <div id="results" class="results" aria-busy="true">
+            <div class="loading-card" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="loading-card" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+          <div class="pagination" id="pagination" hidden>
+            <button id="previous" class="secondary" type="button">Previous</button>
+            <span id="page-info"></span>
+            <button id="next" class="secondary" type="button">Next</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="insights-view" class="content-view" hidden>
+      <h1>Registry insights</h1>
+      <p class="lead">Select a bar to start a new search with that filter. Counts cover all 600 fictional companies.</p>
+      <div id="insight-stats" class="insight-stats"></div>
+      <div id="insight-charts" class="insight-charts"></div>
+      <section id="quality-report" class="chart-panel quality-report" aria-label="Search quality evaluation"><h2>Measured search quality</h2><p class="quality-note">Loading evaluation report.</p></section>
+    </section>
+    <section id="help-view" class="content-view" hidden>
+      <p class="eyebrow"><span></span> HELP</p>
+      <h1>Search help</h1>
+      <p class="lead">Start with what you know, then check the full company number before choosing a record.</p>
+      <div class="help-grid">
+        <article class="help-card"><h2>Search with imperfect information</h2><p>Enter a current name, former name or CIN. Try “Manthan Logistics Telangana” to apply a state, or paste at least six characters from either end of a CIN. A close match is a suggestion; check its details before choosing.</p></article>
+        <article class="help-card"><h2>Similar names or conflicting details</h2><p>Use the guided choices to narrow results. If filters conflict, we’ll show which clues can be removed. You can always skip a question and compare companies directly.</p></article>
+      </div>
+      <h2 class="glossary-title">Glossary</h2>
+      <dl class="glossary">
+        <dt>CIN / Company number</dt><dd>The unique identifier used to distinguish a registered company.</dd>
+        <dt>Browsing</dt><dd>Use A–Z for the first letter of the current name. Each filter shows the count you’d get if you changed just that choice. Select a previous count to go back.</dd>
+        <dt>Name groups</dt><dd>Choose Name groups in the Cards menu on larger result pages. Counts cover the current page only. Shared names do not imply shared ownership.</dd>
+        <dt>Category</dt><dd>A word such as Agro or Infra in the current name. The dataset contains no verified industry classification.</dd>
+        <dt>Keyboard</dt><dd>Press / to search, arrow keys to browse letters and Escape to close details.</dd>
+        <dt>Former name</dt><dd>A name previously registered by the company.</dd>
+        <dt>Incorporation date</dt><dd>The date the company was registered.</dd>
+        <dt>Paid-up capital</dt><dd>Capital paid for issued shares. It is not revenue, profit or market value.</dd>
+        <dt>Active</dt><dd>The recorded registration status is active.</dd>
+        <dt>Strike Off</dt><dd>The company's name has been removed from the register.</dd>
+        <dt>Amalgamated</dt><dd>The company is recorded as having combined with another entity.</dd>
+        <dt>Under Liquidation</dt><dd>The record indicates a liquidation process.</dd>
+      </dl>
+      <div class="source-note"><strong>About the data</strong><p>This is an independent FileSure take-home demonstration using the supplied fictional dataset. It does not contain live MCA records or verify real businesses. Queries run in your browser.</p></div>
+    </section>
+  </main>
+  <footer class="footer"><div><strong>EntityLens</strong><span>Independent assessment demo · Fictional company data</span><a href="#help">About the data</a></div></footer>
+  <div id="compare-bar" class="compare-bar" hidden>
+    <div class="compare-bar-inner"><div><strong id="compare-count"></strong><div id="compare-names"></div></div><div class="compare-actions"><button id="clear-compare" class="secondary" type="button">Clear</button><button id="open-compare" class="primary" type="button" disabled>Compare companies</button></div></div>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><span class="eyebrow">COMPANY REGISTRY</span><button id="close-dialog" class="close-button" type="button" aria-label="Close details">×</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <noscript><p class="noscript">Please enable JavaScript to search the company registry.</p></noscript>
+</body>
+</html>
+

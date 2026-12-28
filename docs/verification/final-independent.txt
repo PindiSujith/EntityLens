@@ -1,0 +1,24 @@
+┌─────────┬────────────────────────────────────────┬─────────────────────────┬──────┬──────┬──────┐
+│ (index) │ query                                  │ expected                │ rank │ hits │ pass │
+├─────────┼────────────────────────────────────────┼─────────────────────────┼──────┼──────┼──────┤
+│ 0       │ 'Yashodeep Chemcials Pvt Ltd'          │ 'U95885KL2008PTC102329' │ 1    │ 4    │ true │
+│ 1       │ 'ORCHIDALE TRADNG INDIA PVT. LTD.'     │ 'U94768MH1999PTC106713' │ 1    │ 1    │ true │
+│ 2       │ 'infra girnar'                         │ 'U67470KL2012PTC111371' │ 2    │ 3    │ true │
+│ 3       │ 'Lotusfield Packging Ltd'              │ 'U69598RJ2010PLC116577' │ 1    │ 4    │ true │
+│ 4       │ 'TaranginiChemicals India Pvt Ltd'     │ 'U63994GJ2001PTC120139' │ 1    │ 2    │ true │
+│ 5       │ 'Aarohan Agro Gujarat Strike Off 2013' │ 'U84883GJ2013PLC125071' │ 1    │ 1    │ true │
+│ 6       │ 'Parvatiya Tradng Karnataka 1993'      │ 'U32060KA1993PTC130414' │ 1    │ 1    │ true │
+│ 7       │ 'Girnar Agro West Bengal 2018'         │ 'U12898WB2018PTC135209' │ 1    │ 1    │ true │
+│ 8       │ 'Manthan Chem Delhi 1997'              │ 'U52047DL1997PTC143977' │ 1    │ 1    │ true │
+│ 9       │ 'Vasundhra Softwrae Pvt Ltd'           │ 'U75622MH2000PTC154800' │ 2    │ 2    │ true │
+│ 10      │ 'Indrayani Pkg India'                  │ 'U80723TN2002PTC165623' │ 2    │ 2    │ true │
+│ 11      │ 'Chandika Logistcs Ltd West Bengal'    │ 'U55625WB2012PLC171651' │ 1    │ 1    │ true │
+│ 12      │ 'U28346 DL 1997 PTC 181789'            │ 'U28346DL1997PTC181789' │ 1    │ 1    │ true │
+│ 13      │ 'U28346DL1997PTC181798'                │ 'U28346DL1997PTC181789' │ 1    │ 1    │ true │
+│ 14      │ '165623'                               │ 'U80723TN2002PTC165623' │ 1    │ 1    │ true │
+│ 15      │ 'FALCONRY SOFT WARE INDIA PVT LTD'     │ 'U28346DL1997PTC181789' │ 1    │ 1    │ true │
+│ 16      │ 'Aarohan Agro 2013 Gujarat'            │ 'U84883GJ2013PLC125071' │ 1    │ 1    │ true │
+│ 17      │ 'unexpected mango aviation'            │ 'No match'              │ '-'  │ 0    │ true │
+│ 18      │ '<script>alert(1)</script>'            │ 'No match'              │ '-'  │ 0    │ true │
+└─────────┴────────────────────────────────────────┴─────────────────────────┴──────┴──────┴──────┘
+Fresh cases passed: 19/19

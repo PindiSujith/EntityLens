@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "records": 600,
+  "exactCIN": 600,
+  "totals": {
+    "examples": 1349,
+    "exactOnly": 0,
+    "top3": 1313,
+    "anywhere": 1349
+  },
+  "rows": [
+    {
+      "field": "name",
+      "change": "delete",
+      "examples": 600,
+      "exactOnly": 0,
+      "top3": 588,
+      "anywhere": 600
+    },
+    {
+      "field": "name",
+      "change": "swap",
+      "examples": 574,
+      "exactOnly": 0,
+      "top3": 562,
+      "anywhere": 574
+    },
+    {
+      "field": "oldName",
+      "change": "delete",
+      "examples": 90,
+      "exactOnly": 0,
+      "top3": 84,
+      "anywhere": 90
+    },
+    {
+      "field": "oldName",
+      "change": "swap",
+      "examples": 85,
+      "exactOnly": 0,
+      "top3": 79,
+      "anywhere": 85
+    }
+  ],
+  "spacing": {
+    "examples": 690,
+    "anywhere": 690
+  }
+}

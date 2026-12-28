@@ -73,3 +73,21 @@ test('no name match is different from a filter conflict', () => {
     assert.equal(guide(exactMatches(registry, query)).kind, 'no-match');
   }
 });
+
+test('all state/status combinations return exactly the records with those attributes', () => {
+  const states = [...new Set(registry.map(c => c.state))];
+  const statuses = [...new Set(registry.map(c => c.status))];
+  for (const state of states) for (const status of statuses) {
+    const expected = registry.filter(c => c.state === state && c.status === status);
+    const actual = guide(registry, { state, status });
+    assert.deepEqual(actual.matches.map(c => c.number), expected.map(c => c.number));
+  }
+});
+
+test('all 600 company records survive their own combined state/status/year filters', () => {
+  for (const c of registry) {
+    const result = guide(exactMatches(registry, c.name), { state: c.state, status: c.status, year: c.year });
+    assert.ok(result.matches.some(hit => hit.number === c.number), c.number);
+    assert.ok(result.matches.every(hit => hit.state === c.state && hit.status === c.status && hit.year === c.year));
+  }
+});

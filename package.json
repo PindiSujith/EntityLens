@@ -1,0 +1,21 @@
+{
+  "name": "entitylens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guided company search using fictional registry data",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test --test-isolation=none",
+    "test:browser": "node scripts/browser-smoke.cjs",
+    "evaluate": "node scripts/evaluate.mjs",
+    "audit:search": "node scripts/independent-evaluate.mjs",
+    "audit:release": "node scripts/release-audit.mjs",
+    "test:release": "node scripts/browser-release.cjs",
+    "offline": "node scripts/offline.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

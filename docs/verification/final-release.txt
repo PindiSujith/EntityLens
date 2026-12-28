@@ -1,0 +1,8 @@
+PASS desktop offline
+PASS touch and rotation 768 1024
+PASS touch and rotation 375 812
+PASS touch and rotation 390 844
+PASS touch and rotation 320 640
+PASS desktop source
+PASS desktop dist
+PASS storage, slow, invalid data and report outage

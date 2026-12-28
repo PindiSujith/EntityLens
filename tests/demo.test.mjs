@@ -62,3 +62,27 @@ test('empty, symbol-only and excessively long searches get feedback', () => {
   for (const value of ['', '!!!']) assert.match(run([value]), /No exact match/);
   assert.match(run(['x'.repeat(5000)]), /Search too long/);
 });
+
+test('replay misspelled states and unavailable year without changing the chosen state', () => {
+  const out = run([manthan], 'maharaastra\nrajistan\ntelangana\n2002\n2000\n');
+  assert.match(out, /Did you mean Maharashtra\?/);
+  assert.match(out, /Did you mean Rajasthan\?/);
+  assert.match(out, /Available years: 1997, 2000/);
+  assert.match(out, /One matching company\s+.*Telangana.*157129/);
+});
+
+test('accept or reject a spelling suggestion explicitly', () => {
+  assert.match(run([manthan], 'rajistan\nyes\n'), /One matching company\s+.*Rajasthan/);
+  assert.match(run([manthan], 'maharaastra\nno\nKarnataka\n'), /One matching company\s+.*Karnataka/);
+  assert.doesNotMatch(run([manthan], 'rajistan\nq\n'), /One matching company/);
+});
+
+test('a known year outside the selected state offers filter recovery', () => {
+  assert.match(run([manthan], 'Telangana\n1994\nstate\n'), /unchanged[\s\S]*One matching company\s+.*Karnataka/);
+});
+
+test('a possible number match never claims an exact identity', () => {
+  const out = run(['U16488TG1997PTC100686']);
+  assert.match(out, /Possible match only/);
+  assert.doesNotMatch(out, /One matching company/);
+});

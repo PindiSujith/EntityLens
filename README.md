@@ -100,7 +100,8 @@ Guidance derives useful choices from remaining records. State, status and year c
 | tests/ | Automated regression tests |
 | docs/decisions.md | Development decisions and real mistakes/corrections |
 | docs/release-report.md | Final verification, trade-offs, limitations and feature checklist |
-| docs/interview-guide.md | Study notes and live-change practice tasks |
+| docs/EntityLens_Feature_and_Architecture_Reference.pdf | Complete feature and architecture reference |
+| docs/EntityLens_Mobile_Access_and_Testing.pdf | Mobile access and verification guide |
 
 ## Verification
 

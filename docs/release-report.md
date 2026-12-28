@@ -142,7 +142,7 @@ Also: mobile collapsible filters with active count, responsive search, mobile-fr
 
 ## Files and delivery
 
-New source: src/directory.mjs, tests/directory.test.mjs, scripts/release-audit.mjs, scripts/browser-release.cjs. Updated source: index.html, styles.css, src/search.mjs, src/web/app.mjs, package.json, scripts/serve.mjs, scripts/build.mjs, scripts/offline.mjs, scripts/independent-evaluate.mjs. Updated documentation: README.md and docs/decisions.md. New documentation: this report and docs/interview-guide.md. Original CSV, original evaluation JSON, CLI, earlier tests and GitHub Pages workflow remain intact. The release includes generated dist and standalone HTML (both ignored by Git), plus a safe local installation helper in the delivery archive.
+New source: src/directory.mjs, tests/directory.test.mjs, scripts/release-audit.mjs, scripts/browser-release.cjs. Updated source: index.html, styles.css, src/search.mjs, src/web/app.mjs, package.json, scripts/serve.mjs, scripts/build.mjs, scripts/offline.mjs, scripts/independent-evaluate.mjs. Updated documentation: README.md and docs/decisions.md. New documentation: this report; a separate interview guide was created for private preparation and later removed from the public repository. Original CSV, original evaluation JSON, CLI, earlier tests and GitHub Pages workflow remain intact. The release includes generated dist and standalone HTML (both ignored by Git), plus a safe local installation helper in the delivery archive.
 
 ## Submission checklist (separate phase)
 
